@@ -1,0 +1,17 @@
+#!/bin/bash
+SCRIPT_DIR=$(dirname "$(realpath "$0")")
+
+cd "$SCRIPT_DIR/.."
+
+status=0
+
+echo "--- ruff format ---"
+uv run ruff format || status=1
+
+echo "--- ruff check ---"
+uv run ruff check --fix || status=1
+
+echo "--- mypy ---"
+uv run mypy || status=1
+
+exit $status

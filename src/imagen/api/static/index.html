@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Images</title>
+    <link rel="stylesheet" href="css/pico.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html"><strong>Images</strong></a></li>
+        </ul>
+        <ul>
+          <li id="auth"></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1>Groups</h1>
+      <p id="error"></p>
+      <ul id="groups"></ul>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+      mountAuth();
+
+      get(API)
+        .then(({ groups }) => {
+          const list = document.getElementById("groups");
+          if (groups.length === 0) {
+            list.textContent = "No groups yet.";
+            return;
+          }
+          for (const group of groups) {
+            const item = document.createElement("li");
+            const anchor = document.createElement("a");
+            anchor.href = link("group.html", group);
+            anchor.textContent = group;
+            item.append(anchor);
+            list.append(item);
+          }
+        })
+        .catch(fail);
+    </script>
+  </body>
+</html>

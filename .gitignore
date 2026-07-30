@@ -1,0 +1,19 @@
+# Env files
+.env
+
+# Python-related files
+.venv/
+__pycache__/
+*.py[oc]
+.ipynb_checkpoints/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# local files
+*.local*
+*.secret*
+
+# Generated images and batch job state
+images/
+.jobs/

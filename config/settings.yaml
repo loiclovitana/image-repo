@@ -1,0 +1,32 @@
+image_service:
+  server:
+    log_level: INFO
+    host: localhost
+    port: 8300
+    reload: true
+    workers: 1
+    cors_origins: ["http://localhost:3000", "http://localhost"]
+    auth:
+      token: dev-token
+
+  images:
+    directory_path: images-repo
+    main_size: 512
+    icon_size: 128
+    cache_max_age: 3600
+
+  generation:
+    mode: interactive
+    concurrency: 4
+    batch_size: 20
+    poll_interval_seconds: 60
+    state_directory_path: .jobs
+
+  gemini:
+    model: gemini-3.1-flash-lite-image
+    temperature: 1
+    max_output_tokens: 65536
+    top_p: 0.95
+    thinking_level: minimal
+    aspect_ratio: "1:1"
+    image_size: "1K"
