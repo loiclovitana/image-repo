@@ -70,4 +70,4 @@ COPY --from=build \
 # Add venv to path
 ENV PATH="$APP_DIR/.venv/bin:$PATH"
 
-CMD ["imagen-api"]
+CMD ["imarepo-api"]

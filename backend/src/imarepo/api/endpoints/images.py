@@ -7,10 +7,10 @@ from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 from pydantic import BaseModel, StringConstraints
 from starlette.responses import Response
 
-from imagen.api.auth.api import BearerTokenCheck
-from imagen.api.dependencies import ImagesDep
-from imagen.api.settings import settings
-from imagen.common.repositories.image import (
+from imarepo.api.auth.api import BearerTokenCheck
+from imarepo.api.dependencies import ImagesDep
+from imarepo.api.settings import settings
+from imarepo.common.repositories.image import (
     ICON_SUFFIX,
     MEDIA_TYPES,
     UnreadableImage,

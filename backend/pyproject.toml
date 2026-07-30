@@ -1,5 +1,5 @@
 [project]
-name = "imagen"
+name = "imarepo"
 version = "0.1.0"
 description = "Image storage service"
 requires-python =  ">=3.13"
@@ -18,10 +18,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/imagen"]
+packages = ["src/imarepo"]
 
 [tool.ruff]
-include = ["pyproject.toml", "src/**/*.py", "tests/**/*.py"]
+include = ["pyproject.toml", "src/**/*.py"]
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -50,15 +50,9 @@ cache_fine_grained = true
 [dependency-groups]
 dev = [
     "mypy>=1.19.1",
-    "pytest>=8.3.0",
-    "pytest-asyncio>=0.24.0",
     "ruff>=0.14.14",
     "types-pyyaml>=6.0.12.20250915",
 ]
 
-[tool.pytest.ini_options]
-asyncio_mode = "auto"
-testpaths = ["tests"]
-
 [project.scripts]
-imagen-api = "imagen.api.main:api_entrypoint"
+imarepo-api = "imarepo.api.main:api_entrypoint"

@@ -1,6 +1,6 @@
 from logging.config import dictConfig
 
-from imagen.api.settings import settings
+from imarepo.api.settings import settings
 
 
 def setup_logging() -> None:
@@ -21,7 +21,7 @@ def setup_logging() -> None:
             }
         },
         "loggers": {
-            "imagen": {
+            "imarepo": {
                 "level": settings.server.log_level,
                 "handlers": ["console"],
                 "propagate": False,

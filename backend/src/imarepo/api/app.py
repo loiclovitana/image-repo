@@ -8,10 +8,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.responses import RedirectResponse
 
-from imagen.api.endpoints import health, images
-from imagen.api.exceptions import register_exception_handlers
-from imagen.api.settings import settings
-from imagen.common.repositories.image import ImageRepo
+from imarepo.api.endpoints import health, images
+from imarepo.api.exceptions import register_exception_handlers
+from imarepo.api.settings import settings
+from imarepo.common.repositories.image import ImageRepo
 
 logger = getLogger(__name__)
 

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Images</title>
+    <link rel="stylesheet" href="css/pico.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="app.js"></script>
+    <script defer src="js/alpine.min.js"></script>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html"><strong>Images</strong></a></li>
+        </ul>
+        <ul>
+          <li x-data>
+            <form
+              x-cloak
+              class="auth"
+              role="group"
+              autocomplete="off"
+              @submit.prevent="$store.auth.toggle()"
+            >
+              <input
+                type="password"
+                placeholder="service token"
+                aria-label="Service token"
+                autocomplete="off"
+                x-show="!$store.auth.token"
+                x-model="$store.auth.input"
+              />
+              <button
+                type="submit"
+                :class="$store.auth.token && 'secondary solo'"
+                x-text="$store.auth.token ? 'Log out' : 'Log in'"
+              ></button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container" x-data="groups">
+      <h1>Groups</h1>
+      <p class="error" x-text="error"></p>
+
+      <table x-cloak x-show="groups.length">
+        <thead>
+          <tr>
+            <th scope="col">Group</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template x-for="group in groups" :key="group">
+            <tr>
+              <td>
+                <a :href="link('group.html', group)" x-text="group"></a>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+      <p x-cloak x-show="loaded && !groups.length">No groups yet.</p>
+    </main>
+  </body>
+</html>

@@ -29,11 +29,12 @@ curl -H "Authorization: Bearer $TOKEN" \
 ## Configuration
 
 Settings are read from a YAML file whose path comes from
-`IMAGEN__YAML_SETTINGS_FILE` (default `/app/config/settings.yaml`), under the
+`IMAREPO__YAML_SETTINGS_FILE` (default `/app/config/settings.yaml`), under the
 `image_service` key. Any field can be overridden by an environment variable, for
-example `IMAGEN__IMAGE_SERVICE__SERVER__AUTH__TOKEN`.
+example `IMAREPO__IMAGE_SERVICE__SERVER__AUTH__TOKEN`.
 
-`config/settings.yaml` in this repository is the default used by `bin/run`. Two
+`config/settings.yaml` at the root of this repository is the default used by
+`bin/run`. Two
 files next to it are read if present and are never committed:
 
 - `config/.env` — environment variables
@@ -68,19 +69,22 @@ reads and writes the image directory directly.
 A small static UI is served at `/ui/` (`/` redirects there): the groups, the
 images of a group with an upload form, and one image with its archived
 versions. It is plain HTML with [Pico CSS](https://picocss.com) vendored in
-`src/imagen/api/static/css`, and it calls the same HTTP API as any other client.
+`src/imarepo/api/static/css`, and it calls the same HTTP API as any other client.
 
 Uploading needs the service token. Enter it under *Service token* on a group
 page; it is kept in the browser's local storage.
 
 ## Development
 
+`bin/` and `config/` live at the root of the repository, the Python project in
+`backend/`.
+
 ```bash
-./bin/run      # starts the service on http://localhost:8300
-./bin/type     # ruff format, ruff check, mypy
+../bin/run      # starts the service on http://localhost:8300
+../bin/type     # ruff format, ruff check, mypy
 ```
 
 ```bash
 curl http://localhost:8300/health
-docker build -t image-service .
+docker build -t image-service backend
 ```
