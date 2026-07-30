@@ -3,7 +3,6 @@ from typing import Annotated
 from fastapi import Depends, Request
 
 from imagen.common.repositories.image import ImageRepo
-from imagen.generation.generator import Generator
 
 
 def get_images(request: Request) -> ImageRepo:
@@ -11,10 +10,4 @@ def get_images(request: Request) -> ImageRepo:
     return images
 
 
-def get_generator(request: Request) -> Generator:
-    generator: Generator = request.app.state.generator
-    return generator
-
-
 ImagesDep = Annotated[ImageRepo, Depends(get_images)]
-GeneratorDep = Annotated[Generator, Depends(get_generator)]

@@ -8,14 +8,13 @@ from pydantic import BaseModel, StringConstraints
 from starlette.responses import Response
 
 from imagen.api.auth.api import BearerTokenCheck
-from imagen.api.dependencies import GeneratorDep, ImagesDep
+from imagen.api.dependencies import ImagesDep
 from imagen.api.settings import settings
 from imagen.common.repositories.image import (
     ICON_SUFFIX,
     MEDIA_TYPES,
     UnreadableImage,
 )
-from imagen.generation.prompt import Attributes
 
 DEFAULT_PAGE_LIMIT = 100
 MAX_PAGE_LIMIT = 1000
@@ -30,40 +29,6 @@ router = APIRouter(prefix="/images", tags=["images"])
 
 def is_name(value: str) -> bool:
     return NAME_EXPRESSION.match(value) is not None
-
-
-class GenerateRequest(BaseModel):
-    group: Name
-    prompt_template: str
-    objects: dict[Name, Attributes]
-    replace: bool = False
-
-
-class GenerateResponse(BaseModel):
-    group: str
-    mode: str
-    accepted: int
-    skipped: int
-
-
-@router.post("/generate", status_code=202)
-async def generate_images(
-    request: GenerateRequest,
-    generator: GeneratorDep,
-    _token: BearerTokenCheck,
-) -> GenerateResponse:
-    result = generator.submit(
-        group=request.group,
-        prompt_template=request.prompt_template,
-        objects=request.objects,
-        replace=request.replace,
-    )
-    return GenerateResponse(
-        group=request.group,
-        mode=generator.mode,
-        accepted=result.accepted,
-        skipped=result.skipped,
-    )
 
 
 class GroupsResponse(BaseModel):
@@ -100,8 +65,8 @@ async def upload_image(
     file: Annotated[UploadFile, File()],
 ) -> ImageEntry:
     """Store an image provided by the caller, replacing any image the object
-    already has. The upload is re-encoded into the same variations generated
-    images get."""
+    already has. The upload is re-encoded into an original, a main and an icon
+    variation."""
     max_bytes = settings.images.max_upload_bytes
     if file.size is not None and file.size > max_bytes:
         raise HTTPException(status_code=413, detail="Image is too large")

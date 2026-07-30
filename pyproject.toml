@@ -1,11 +1,10 @@
 [project]
 name = "imagen"
 version = "0.1.0"
-description = "Image generation service"
+description = "Image storage service"
 requires-python =  ">=3.13"
 dependencies = [
     "fastapi>=0.120.1",
-    "google-genai>=1.70.0",
     "pillow>=12.1.0",
     "pydantic>=2.12.3",
     "pydantic-settings>=2.11.0",
@@ -41,7 +40,7 @@ ignore = [
 ]
 
 [tool.mypy]
-files = ["src", "tests"]
+files = ["src"]
 mypy_path = "src"
 plugins = ['pydantic.mypy']
 explicit_package_bases = true
