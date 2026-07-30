@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image</title>
+    <link rel="stylesheet" href="css/pico.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="app.js"></script>
+    <script defer src="js/alpine.min.js"></script>
+  </head>
+  <body x-data="image">
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a :href="link('group.html', group)">← Group</a></li>
+        </ul>
+        <ul>
+          <li>
+            <form
+              x-cloak
+              class="auth"
+              role="group"
+              autocomplete="off"
+              @submit.prevent="$store.auth.toggle()"
+            >
+              <input
+                type="password"
+                placeholder="service token"
+                aria-label="Service token"
+                autocomplete="off"
+                x-show="!$store.auth.token"
+                x-model="$store.auth.input"
+              />
+              <button
+                type="submit"
+                :class="$store.auth.token && 'secondary solo'"
+                x-text="$store.auth.token ? 'Log out' : 'Log in'"
+              ></button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h1 x-text="`${group} / ${id}`"></h1>
+      <p class="error" x-text="error"></p>
+
+      <article>
+        <img width="512" height="512" alt="" :src="path(group, `${id}.webp`)" />
+        <footer>
+          <a
+            role="button"
+            :href="path(group, `${id}.png`)"
+            :download="`${id}.png`"
+          >
+            Download original
+          </a>
+        </footer>
+      </article>
+
+      <h2>Archived</h2>
+      <div class="grid-images">
+        <template x-for="entry in archived" :key="entry.timestamp">
+          <a :href="apiUrl(entry.original)" :title="stamp(entry.timestamp)">
+            <img
+              class="thumb"
+              loading="lazy"
+              :src="apiUrl(entry.icon)"
+              :alt="stamp(entry.timestamp)"
+            />
+          </a>
+        </template>
+      </div>
+      <p x-cloak x-show="loaded && !archived.length">None.</p>
+    </main>
+  </body>
+</html>

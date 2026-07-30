@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 
-from imagen.api.auth.settings import AuthSettings
-from imagen.common.repositories.settings import ImageSettings
-from imagen.common.settings.yaml_settings import YamlSettings
+from imarepo.api.auth.settings import AuthSettings
+from imarepo.common.repositories.settings import ImageSettings
+from imarepo.common.settings.yaml_settings import YamlSettings
 
 
 class ServerSettings(BaseModel):

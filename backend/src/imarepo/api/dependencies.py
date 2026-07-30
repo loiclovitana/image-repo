@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 
-from imagen.common.repositories.image import ImageRepo
+from imarepo.common.repositories.image import ImageRepo
 
 
 def get_images(request: Request) -> ImageRepo:

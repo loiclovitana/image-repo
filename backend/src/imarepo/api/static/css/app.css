@@ -1,0 +1,70 @@
+.auth {
+  width: auto;
+  margin-bottom: 0;
+}
+
+.auth input,
+.auth button {
+  --pico-form-element-spacing-vertical: 0.375rem;
+  --pico-form-element-spacing-horizontal: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.auth input {
+  width: 10rem;
+}
+
+.auth button {
+  white-space: nowrap;
+}
+
+.auth button.solo {
+  border-radius: var(--pico-border-radius);
+}
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.upload > * {
+  margin-bottom: 0;
+}
+
+.upload input[type="text"] {
+  flex: 1 1 12rem;
+}
+
+.upload input[type="file"] {
+  flex: 2 1 16rem;
+}
+
+.upload button {
+  width: auto;
+  white-space: nowrap;
+}
+
+.grid-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--pico-border-radius);
+}
+
+.error {
+  color: var(--pico-del-color);
+}
+
+.error:empty {
+  display: none;
+}

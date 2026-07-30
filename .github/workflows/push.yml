@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: anaxach/github-actions/python/uv-lint@main
         with:
-          source-path: .
+          source-path: backend
       - uses: anaxach/github-actions/utils/check-ref-name@main
         id: check-ref
         with:
@@ -29,6 +29,6 @@ jobs:
       - uses: actions/checkout@v5
       - uses: anaxach/github-actions/registry/push@main
         with:
-          build-path: .
+          build-path: backend
           image-name: image-service
           registry: ${{ secrets.ANAXA_DOCKER_REGISTRY }}

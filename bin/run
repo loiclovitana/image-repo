@@ -9,17 +9,17 @@ if [ -f config/.env ]; then
     set +a
 fi
 
-if [ -z "$IMAGEN__YAML_SETTINGS_FILE" ]; then
-    export IMAGEN__YAML_SETTINGS_FILE="$PWD/config/settings.yaml"
+if [ -z "$IMAREPO__YAML_SETTINGS_FILE" ]; then
+    export IMAREPO__YAML_SETTINGS_FILE="$PWD/config/settings.yaml"
 fi
 
-if [ -z "$IMAGEN__YAML_SETTINGS_EXTRA_FILES" ] && [ -f config/settings.local.yaml ]; then
-    export IMAGEN__YAML_SETTINGS_EXTRA_FILES="[\"$PWD/config/settings.local.yaml\"]"
+if [ -z "$IMAREPO__YAML_SETTINGS_EXTRA_FILES" ] && [ -f config/settings.local.yaml ]; then
+    export IMAREPO__YAML_SETTINGS_EXTRA_FILES="[\"$PWD/config/settings.local.yaml\"]"
 fi
 
-echo "Using settings from $IMAGEN__YAML_SETTINGS_FILE"
-if [ -n "$IMAGEN__YAML_SETTINGS_EXTRA_FILES" ]; then
-    echo "Overridden by $IMAGEN__YAML_SETTINGS_EXTRA_FILES"
+echo "Using settings from $IMAREPO__YAML_SETTINGS_FILE"
+if [ -n "$IMAREPO__YAML_SETTINGS_EXTRA_FILES" ]; then
+    echo "Overridden by $IMAREPO__YAML_SETTINGS_EXTRA_FILES"
 fi
 
-exec uv run imagen-api
+exec uv run --directory backend imarepo-api

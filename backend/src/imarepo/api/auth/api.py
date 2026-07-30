@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from imagen.api.settings import settings
+from imarepo.api.settings import settings
 
 logger = getLogger(__name__)
 

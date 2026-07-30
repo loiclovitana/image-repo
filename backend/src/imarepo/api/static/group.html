@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Group</title>
+    <link rel="stylesheet" href="css/pico.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="app.js"></script>
+    <script defer src="js/alpine.min.js"></script>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a href="index.html">← Groups</a></li>
+        </ul>
+        <ul>
+          <li x-data>
+            <form
+              x-cloak
+              class="auth"
+              role="group"
+              autocomplete="off"
+              @submit.prevent="$store.auth.toggle()"
+            >
+              <input
+                type="password"
+                placeholder="service token"
+                aria-label="Service token"
+                autocomplete="off"
+                x-show="!$store.auth.token"
+                x-model="$store.auth.input"
+              />
+              <button
+                type="submit"
+                :class="$store.auth.token && 'secondary solo'"
+                x-text="$store.auth.token ? 'Log out' : 'Log in'"
+              ></button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container" x-data="group">
+      <hgroup>
+        <h1 x-text="group || 'Unknown group'"></h1>
+        <p x-text="`${images.length} image(s)`"></p>
+      </hgroup>
+      <p class="error" x-text="error"></p>
+
+      <article>
+        <header><strong>Add image</strong></header>
+        <form
+          class="upload"
+          autocomplete="off"
+          @submit.prevent="attempt(() => upload($el))"
+        >
+          <input
+            type="text"
+            placeholder="image id"
+            aria-label="Image id"
+            pattern="[A-Za-z0-9._-]{1,128}"
+            autocomplete="off"
+            required
+            x-model="objectId"
+          />
+          <input type="file" aria-label="File" accept="image/*" required x-ref="file" />
+          <button type="submit">Add image</button>
+        </form>
+      </article>
+
+      <div class="grid-images">
+        <template x-for="image in images" :key="image.id">
+          <a :href="link('image.html', group, image.id)" :title="image.id">
+            <img class="thumb" loading="lazy" :src="apiUrl(image.icon)" :alt="image.id" />
+          </a>
+        </template>
+      </div>
+      <p x-cloak x-show="loaded && !images.length">No images yet.</p>
+
+      <button
+        x-cloak
+        class="secondary"
+        x-show="cursor !== null"
+        @click="attempt(() => load())"
+      >
+        Load more
+      </button>
+    </main>
+  </body>
+</html>

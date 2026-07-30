@@ -13,7 +13,7 @@ class SettingsFileSettings(BaseSettings):
     yaml_settings_extra_files: list[Path] = []
 
     model_config = SettingsConfigDict(
-        env_prefix="IMAGEN__",
+        env_prefix="IMAREPO__",
         case_sensitive=False,
     )
 
@@ -23,7 +23,7 @@ settings_files = SettingsFileSettings()
 
 class YamlSettings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="IMAGEN__",
+        env_prefix="IMAREPO__",
         env_nested_delimiter="__",
         yaml_file=str(settings_files.yaml_settings_file.resolve()),
         case_sensitive=False,
