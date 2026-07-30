@@ -1,9 +1,8 @@
 from pydantic import BaseModel
 
 from imagen.api.auth.settings import AuthSettings
-from imagen.common.clients.gemini_image import GeminiSettings
+from imagen.common.repositories.settings import ImageSettings
 from imagen.common.settings.yaml_settings import YamlSettings
-from imagen.generation.settings import GenerationSettings, ImageSettings
 
 
 class ServerSettings(BaseModel):
@@ -21,8 +20,6 @@ class ServerSettings(BaseModel):
 class ImageServiceSettings(YamlSettings):
     server: ServerSettings = ServerSettings()
     images: ImageSettings = ImageSettings()
-    generation: GenerationSettings = GenerationSettings()
-    gemini: GeminiSettings = GeminiSettings()
 
 
 class Settings(YamlSettings):

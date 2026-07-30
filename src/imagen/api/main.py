@@ -15,16 +15,7 @@ def api_entrypoint() -> None:
 
     if server_settings.auth.token is None:
         logger.warning(
-            "No authentication token is set. POST /images/generate will reject every request!"
-        )
-
-    if settings.gemini.api_key is None:
-        logger.warning("No Gemini API key is set. Image generation will fail!")
-
-    if server_settings.workers > 1:
-        logger.warning(
-            f"{server_settings.workers} workers configured. Generation runs in the "
-            "worker that received the request, and each worker polls batch jobs."
+            "No authentication token is set. Image uploads will reject every request!"
         )
 
     uvicorn.run(

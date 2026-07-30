@@ -1,22 +1,42 @@
 # image-service
 
-Generates images with Gemini and serves them over HTTP.
+Stores images and serves them over HTTP.
 
-The service is generic: a request names a group, a prompt template and a set of
-objects with attributes. Every object gets one image, stored under its group.
+An image is identified by a group and an id. Uploading re-encodes it into three
+files: the original as PNG, a main variation and an icon variation, both WebP.
+Uploading over an existing id archives the previous version instead of losing
+it.
 
+## API
+
+| Method | Path                                       | Auth  |                                     |
+| ------ | ------------------------------------------ | ----- | ----------------------------------- |
+| `POST` | `/images/{group}/{id}`                     | token | upload an image (multipart `file`)  |
+| `GET`  | `/images`                                  |       | the groups                          |
+| `GET`  | `/images/{group}`                          |       | a page of image ids in a group      |
+| `GET`  | `/images/{group}/{id}.png`                 |       | the original                        |
+| `GET`  | `/images/{group}/{id}.webp`                |       | the main variation                  |
+| `GET`  | `/images/{group}/{id}_icon.webp`           |       | the icon variation                  |
+| `GET`  | `/images/{group}/{id}/archived`            |       | the versions replaced by an upload  |
+| `GET`  | `/images/{group}/{id}/archived/{filename}` |       | one archived file                   |
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" \
+     -F file=@icon.png \
+     http://localhost:8300/images/test/masha_icon
+```
 
 ## Configuration
 
 Settings are read from a YAML file whose path comes from
 `IMAGEN__YAML_SETTINGS_FILE` (default `/app/config/settings.yaml`), under the
 `image_service` key. Any field can be overridden by an environment variable, for
-example `IMAGEN__IMAGE_SERVICE__GEMINI__API_KEY`.
+example `IMAGEN__IMAGE_SERVICE__SERVER__AUTH__TOKEN`.
 
 `config/settings.yaml` in this repository is the default used by `bin/run`. Two
 files next to it are read if present and are never committed:
 
-- `config/.env` — environment variables, where the Gemini API key belongs
+- `config/.env` — environment variables
 - `config/settings.local.yaml` — personal YAML overrides, applied on top of
   `config/settings.yaml`
 
@@ -38,26 +58,10 @@ image_service:
     icon_size: 128
     cache_max_age: 3600
     max_upload_bytes: 20971520
-
-  generation:
-    mode: interactive
-    concurrency: 4
-    batch_size: 20
-    poll_interval_seconds: 60
-    state_directory_path: .jobs
-    system_prompt: |
-      Fill the entire canvas.
-
-  gemini:
-    api_key: ...
-    model: gemini-3.1-flash-image-preview
-    aspect_ratio: "1:1"
-    image_size: "512"
 ```
 
-Run with more than one worker only behind a shared filesystem: generation
-happens in the worker that received the request, and every worker polls batch
-jobs.
+Run with more than one worker only behind a shared filesystem: every worker
+reads and writes the image directory directly.
 
 ## Web UI
 
@@ -72,10 +76,8 @@ page; it is kept in the browser's local storage.
 ## Development
 
 ```bash
-echo 'IMAGEN__IMAGE_SERVICE__GEMINI__API_KEY=...' > config/.env
 ./bin/run      # starts the service on http://localhost:8300
 ./bin/type     # ruff format, ruff check, mypy
-uv run pytest
 ```
 
 ```bash
