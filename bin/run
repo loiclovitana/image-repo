@@ -1,0 +1,25 @@
+#!/bin/bash
+SCRIPT_DIR=$(dirname "$(realpath "$0")")
+
+cd "$SCRIPT_DIR/.."
+
+if [ -f config/.env ]; then
+    set -a
+    source config/.env
+    set +a
+fi
+
+if [ -z "$IMAGEN__YAML_SETTINGS_FILE" ]; then
+    export IMAGEN__YAML_SETTINGS_FILE="$PWD/config/settings.yaml"
+fi
+
+if [ -z "$IMAGEN__YAML_SETTINGS_EXTRA_FILES" ] && [ -f config/settings.local.yaml ]; then
+    export IMAGEN__YAML_SETTINGS_EXTRA_FILES="[\"$PWD/config/settings.local.yaml\"]"
+fi
+
+echo "Using settings from $IMAGEN__YAML_SETTINGS_FILE"
+if [ -n "$IMAGEN__YAML_SETTINGS_EXTRA_FILES" ]; then
+    echo "Overridden by $IMAGEN__YAML_SETTINGS_EXTRA_FILES"
+fi
+
+exec uv run imagen-api

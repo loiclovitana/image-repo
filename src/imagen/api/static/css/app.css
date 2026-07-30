@@ -1,0 +1,25 @@
+.grid-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  display: block;
+}
+
+#error {
+  color: var(--pico-del-color);
+}
+
+.auth {
+  margin-bottom: 0;
+  width: auto;
+}
+
+.auth input {
+  width: 12rem;
+}

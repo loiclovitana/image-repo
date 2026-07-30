@@ -1,0 +1,34 @@
+name: push
+run-name: Push into ${{ github.ref_name }} from ${{ github.actor }}
+on:
+  push: ~
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: anaxach/github-actions/python/uv-lint@main
+        with:
+          source-path: .
+      - uses: anaxach/github-actions/utils/check-ref-name@main
+        id: check-ref
+        with:
+          pattern: '^(master|v[0-9]+\.[0-9]+)'
+
+    outputs:
+      push-to-registry: ${{ steps.check-ref.outputs.matched }}
+
+  registry-push:
+    runs-on: ubuntu-latest
+    needs:
+      - lint
+    if: |
+      needs.lint.outputs.push-to-registry == 'true'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: anaxach/github-actions/registry/push@main
+        with:
+          build-path: .
+          image-name: image-service
+          registry: ${{ secrets.ANAXA_DOCKER_REGISTRY }}
