@@ -49,12 +49,18 @@
 
       <article>
         <img
+          x-show="!missing"
           width="512"
           height="512"
           alt=""
           :src="bust(path(group, `${id}.webp`))"
+          @load="missing = false"
+          @error="missing = true"
         />
-        <footer>
+        <p x-cloak x-show="missing" class="missing">
+          <strong>This image does not exist.</strong>
+        </p>
+        <footer x-cloak x-show="!missing">
           <a
             role="button"
             :href="bust(path(group, `${id}.png`))"
