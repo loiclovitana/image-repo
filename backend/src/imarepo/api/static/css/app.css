@@ -61,6 +61,20 @@
   border-radius: var(--pico-border-radius);
 }
 
+.missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 512px;
+  max-width: 100%;
+  height: 512px;
+  margin: 0;
+  color: var(--pico-del-color);
+  background: var(--pico-form-element-disabled-background-color);
+  border: 1px dashed var(--pico-del-color);
+  border-radius: var(--pico-border-radius);
+}
+
 .error {
   color: var(--pico-del-color);
 }

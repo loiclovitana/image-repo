@@ -57,6 +57,7 @@
           autocomplete="off"
           @submit.prevent="attempt(() => upload($el))"
         >
+        
           <input
             type="text"
             placeholder="image id"
@@ -70,6 +71,25 @@
           <button type="submit">Add image</button>
         </form>
       </article>
+
+      <section id="group">
+        <form
+          @submit.prevent="open()"
+        >
+          <fieldset role="group">
+            <input
+              type="text"
+              placeholder="image id"
+              aria-label="Image id"
+              pattern="[A-Za-z0-9._-]{1,128}"
+              required
+              x-model="openId"
+            />
+            <button type="submit">Open </button>
+          </fieldset>
+        </form>
+      </section>
+      
 
       <div class="grid-images">
         <template x-for="image in images" :key="image.id">
@@ -88,6 +108,7 @@
       >
         Load more
       </button>
+      
     </main>
   </body>
 </html>

@@ -77,8 +77,12 @@ document.addEventListener("alpine:init", () => {
     images: [],
     cursor: null,
     objectId: "",
+    openId: "",
     init() {
       if (this.group) this.attempt(() => this.load());
+    },
+    open() {
+      location.href = link("image.html", this.group, this.openId.trim());
     },
     async load() {
       const url = this.cursor
@@ -113,6 +117,7 @@ document.addEventListener("alpine:init", () => {
     id: query.get("id") || "",
     archived: [],
     version: 0,
+    missing: false,
     init() {
       if (this.group && this.id) this.attempt(() => this.load());
     },
@@ -128,6 +133,7 @@ document.addEventListener("alpine:init", () => {
       );
       form.reset();
       this.version += 1;
+      this.missing = false;
       await this.load();
     },
     bust(url) {
