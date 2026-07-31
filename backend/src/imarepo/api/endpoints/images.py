@@ -114,6 +114,17 @@ async def list_images(
     )
 
 
+@router.get("/{group}/{object_id}/info")
+async def get_image_info(group: str, object_id: str, images: ImagesDep) -> ImageEntry:
+    if not is_name(group) or not is_name(object_id):
+        raise HTTPException(status_code=404, detail="Image not found")
+
+    if not await asyncio.to_thread(images.exists, group, object_id):
+        raise HTTPException(status_code=404, detail="Image not found")
+
+    return image_entry(group, object_id)
+
+
 class ArchivedEntry(BaseModel):
     timestamp: int
     original: str
