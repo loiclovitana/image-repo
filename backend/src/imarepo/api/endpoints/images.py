@@ -13,6 +13,7 @@ from imarepo.api.settings import settings
 from imarepo.common.repositories.image import (
     ICON_SUFFIX,
     MEDIA_TYPES,
+    ImageExists,
     UnreadableImage,
 )
 
@@ -63,10 +64,12 @@ async def upload_image(
     images: ImagesDep,
     _token: BearerTokenCheck,
     file: Annotated[UploadFile, File()],
+    replace: bool = False,
 ) -> ImageEntry:
-    """Store an image provided by the caller, replacing any image the object
-    already has. The upload is re-encoded into an original, a main and an icon
-    variation."""
+    """Store an image provided by the caller. The upload is re-encoded into an
+    original, a main and an icon variation. An object that already has an image
+    is only overwritten when `replace` is set, and its previous files are
+    archived."""
     max_bytes = settings.images.max_upload_bytes
     if file.size is not None and file.size > max_bytes:
         raise HTTPException(status_code=413, detail="Image is too large")
@@ -76,7 +79,9 @@ async def upload_image(
         raise HTTPException(status_code=413, detail="Image is too large")
 
     try:
-        await asyncio.to_thread(images.save, group, object_id, image_bytes)
+        await asyncio.to_thread(images.save, group, object_id, image_bytes, replace)
+    except ImageExists as error:
+        raise HTTPException(status_code=409, detail="Image already exists") from error
     except UnreadableImage as error:
         raise HTTPException(
             status_code=400, detail="Image could not be read"

@@ -48,16 +48,39 @@
       <p class="error" x-text="error"></p>
 
       <article>
-        <img width="512" height="512" alt="" :src="path(group, `${id}.webp`)" />
+        <img
+          width="512"
+          height="512"
+          alt=""
+          :src="bust(path(group, `${id}.webp`))"
+        />
         <footer>
           <a
             role="button"
-            :href="path(group, `${id}.png`)"
+            :href="bust(path(group, `${id}.png`))"
             :download="`${id}.png`"
           >
             Download original
           </a>
         </footer>
+      </article>
+
+      <article>
+        <header><strong>Replace image</strong></header>
+        <form
+          class="upload"
+          autocomplete="off"
+          @submit.prevent="attempt(() => replace($el))"
+        >
+          <input
+            type="file"
+            aria-label="File"
+            accept="image/*"
+            required
+            x-ref="file"
+          />
+          <button type="submit">Replace image</button>
+        </form>
       </article>
 
       <h2>Archived</h2>

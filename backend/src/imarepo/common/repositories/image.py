@@ -22,6 +22,10 @@ class UnreadableImage(Exception):
     pass
 
 
+class ImageExists(Exception):
+    pass
+
+
 def shard(object_id: str) -> str:
     return hashlib.sha256(object_id.encode()).hexdigest()[:SHARD_LENGTH]
 
@@ -204,18 +208,29 @@ class ImageRepo:
         except (OSError, ValueError) as error:
             raise UnreadableImage(str(error)) from error
 
-    def save(self, group: str, object_id: str, image_bytes: bytes) -> None:
+    def save(
+        self,
+        group: str,
+        object_id: str,
+        image_bytes: bytes,
+        replace: bool = False,
+    ) -> None:
         """Every variation is encoded before anything is archived, so an
-        unreadable image leaves the stored files untouched."""
-        original, main, icon = self._variations(image_bytes)
-
+        unreadable image leaves the stored files untouched. Unless `replace` is
+        set, an object that already has files raises `ImageExists`."""
         original_path = self.original_path(group, object_id)
         main_path = self.main_path(group, object_id)
         icon_path = self.icon_path(group, object_id)
+        occupied = original_path.exists() or main_path.exists() or icon_path.exists()
+        if occupied and not replace:
+            raise ImageExists(f"{group}/{object_id}")
+
+        original, main, icon = self._variations(image_bytes)
+
         object_directory = self.object_directory(group, object_id)
         object_directory.mkdir(parents=True, exist_ok=True)
 
-        if original_path.exists() or main_path.exists() or icon_path.exists():
+        if occupied:
             archived_dir = object_directory / ARCHIVED_DIRECTORY
             archived_dir.mkdir(exist_ok=True)
             timestamp = int(datetime.now(UTC).timestamp())

@@ -19,6 +19,23 @@ async function get(url) {
   return response.json();
 }
 
+async function post(url, file, token) {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body,
+  });
+  if (response.status === 401) {
+    throw new Error("Log in with the service token first.");
+  }
+  if (!response.ok) {
+    throw new Error(`Upload failed: ${response.status} ${response.statusText}`);
+  }
+  return response.json();
+}
+
 const page = () => ({
   error: "",
   loaded: false,
@@ -79,19 +96,11 @@ document.addEventListener("alpine:init", () => {
       await this.load();
     },
     async upload(form) {
-      const body = new FormData();
-      body.append("file", this.$refs.file.files[0]);
-      const response = await fetch(path(this.group, this.objectId.trim()), {
-        method: "POST",
-        headers: { Authorization: `Bearer ${this.$store.auth.token}` },
-        body,
-      });
-      if (response.status === 401) {
-        throw new Error("Log in with the service token first.");
-      }
-      if (!response.ok) {
-        throw new Error(`Upload failed: ${response.status} ${response.statusText}`);
-      }
+      await post(
+        path(this.group, this.objectId.trim()),
+        this.$refs.file.files[0],
+        this.$store.auth.token,
+      );
       form.reset();
       this.objectId = "";
       await this.reload();
@@ -103,11 +112,26 @@ document.addEventListener("alpine:init", () => {
     group: query.get("group") || "",
     id: query.get("id") || "",
     archived: [],
+    version: 0,
     init() {
-      this.attempt(async () => {
-        this.archived = (await get(path(this.group, this.id, "archived"))).archived;
-        this.loaded = true;
-      });
+      if (this.group && this.id) this.attempt(() => this.load());
+    },
+    async load() {
+      this.archived = (await get(path(this.group, this.id, "archived"))).archived;
+      this.loaded = true;
+    },
+    async replace(form) {
+      await post(
+        `${path(this.group, this.id)}?replace=true`,
+        this.$refs.file.files[0],
+        this.$store.auth.token,
+      );
+      form.reset();
+      this.version += 1;
+      await this.load();
+    },
+    bust(url) {
+      return this.version ? `${url}?v=${this.version}` : url;
     },
   }));
 });
